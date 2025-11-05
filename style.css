@@ -1,0 +1,250 @@
+/* style.css
+    Clean, airy blue-themed card layout for a book finder app.
+    Responsive, accessible, subtle animations and hover effects.
+*/
+
+/* Palette & base variables */
+:root{
+  --bg: #f5fbff;
+  --surface: #ffffff;
+  --muted: #e6f0fb;
+  --blue-50: #e9f2ff;
+  --blue-100: #cfe6ff;
+  --blue-500: #1976d2; /* main brand blue */
+  --blue-700: #155fa8;
+  --text-primary: #0b2133;
+  --text-secondary: #376077;
+  --shadow-subtle: 0 6px 18px rgba(11, 34, 51, 0.08);
+  --shadow-hover: 0 14px 40px rgba(11, 34, 51, 0.12);
+  --radius: 12px;
+  --gap: 1.25rem;
+  --max-width: 1200px;
+  --card-transition: 280ms cubic-bezier(.2,.9,.3,1);
+}
+
+/* Global reset + typography */
+*{box-sizing:border-box}
+html,body{
+  height:100%;
+  background:linear-gradient(180deg, var(--bg), #f8fdff 60%);
+  color:var(--text-primary);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  margin:0;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.4;
+  -webkit-text-size-adjust:100%;
+}
+
+/* App container */
+.app {
+  max-width: var(--max-width);
+  margin: 2.25rem auto;
+  padding: 1rem;
+}
+
+/* Header hint (optional) */
+.header {
+  display:flex;
+  align-items:center;
+  gap:0.75rem;
+  margin-bottom: 1rem;
+}
+.app-title {
+  font-size:1.25rem;
+  font-weight:600;
+  color:var(--blue-700);
+  letter-spacing: -0.01em;
+}
+.app-sub {
+  font-size:0.95rem;
+  color:var(--text-secondary);
+}
+
+/* Responsive grid for book cards */
+.book-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--gap);
+  align-items: start;
+  width:100%;
+}
+
+/* Individual book card */
+.book-card{
+  background: linear-gradient(180deg, var(--surface) 0%, #fbfdff 100%);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-subtle);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--card-transition), box-shadow var(--card-transition);
+  will-change: transform;
+  min-height: 340px;
+  border: 1px solid rgba(11,34,51,0.04);
+  position:relative;
+  padding: 0.85rem;
+  isolation:isolate;
+  animation: cardEnter .36s ease both;
+}
+
+/* Card hover / focus */
+.book-card:hover,
+.book-card:focus-within{
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  outline: none;
+}
+
+/* Ensure keyboard users can see focus */
+.book-card a:focus,
+.book-card button:focus{
+  outline: 3px solid rgba(25,118,210,0.15);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* Cover image area */
+.cover {
+  display:block;
+  width:100%;
+  border-radius: 8px;
+  overflow:hidden;
+  background: linear-gradient(180deg,var(--blue-50),var(--muted));
+  aspect-ratio: 3/4; /* consistent book cover ratio */
+  margin-bottom: 0.85rem;
+  box-shadow: 0 6px 18px rgba(25,118,210,0.04) inset;
+}
+.cover img{
+  width:100%;
+  height:100%;
+  object-fit: cover;
+  display:block;
+  transition: transform var(--card-transition);
+  transform-origin:center;
+}
+
+/* Slight lift of cover on card hover */
+.book-card:hover .cover img{
+  transform: scale(1.02);
+}
+
+/* Meta (title, author, excerpt) */
+.meta{
+  display:flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex:1 1 auto;
+}
+.title{
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height:1.18;
+  margin:0;
+  letter-spacing:-0.01em;
+}
+.author{
+  font-size:0.92rem;
+  color: var(--text-secondary);
+  margin:0;
+  font-weight:600;
+}
+
+/* Short excerpt/description - clamped */
+.excerpt{
+  margin-top: 0.5rem;
+  font-size:0.92rem;
+  color: rgba(11,34,51,0.65);
+  line-height:1.35;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+/* Card footer with actions */
+.card-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:0.5rem;
+  margin-top: 0.85rem;
+}
+.badge{
+  background: linear-gradient(90deg,var(--blue-100), #d6ecff);
+  color: var(--blue-700);
+  font-weight:700;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  font-size:0.82rem;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset;
+  border: 1px solid rgba(25,118,210,0.06);
+}
+
+/* Primary action button */
+.btn{
+  background: var(--blue-500);
+  color: #fff;
+  border: none;
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  font-weight:600;
+  font-size:0.92rem;
+  cursor:pointer;
+  transition: transform var(--card-transition), box-shadow var(--card-transition), background .18s ease;
+  box-shadow: 0 6px 18px rgba(25,118,210,0.12);
+}
+.btn:hover{ filter: brightness(1.03); transform: translateY(-2px); }
+.btn:active{ transform: translateY(0); }
+.btn:focus{ box-shadow: 0 0 0 4px rgba(25,118,210,0.12); }
+
+/* Empty state helper */
+.empty{
+  text-align:center;
+  padding: 2.5rem 1rem;
+  color: var(--text-secondary);
+  background: linear-gradient(180deg, rgba(21,95,168,0.03), rgba(21,95,168,0.01));
+  border-radius: 12px;
+  border: 1px dashed rgba(25,118,210,0.06);
+}
+
+/* Small screens tweaks */
+@media (max-width:600px){
+  .app{ padding: 0.6rem; margin: 1rem auto; }
+  .book-card{ min-height: 300px; padding: 0.75rem; }
+  .title{ font-size: 1rem; }
+  .author{ font-size:0.88rem; }
+}
+
+/* Larger screens: make cards slightly wider & more airy */
+@media (min-width:1000px){
+  .book-grid{ gap: 1.5rem; }
+  .book-card{ padding: 1rem; }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce){
+  .book-card,
+  .cover img,
+  .btn{ transition:none !important; animation:none !important; transform:none !important; }
+}
+
+/* Subtle entrance animation */
+@keyframes cardEnter{
+  from{ opacity:0; transform: translateY(8px); }
+  to{ opacity:1; transform: translateY(0); }
+}
+
+/* Utility */
+.text-muted{ color:var(--text-secondary); font-size:0.9rem; }
+
+/* Example helpers for accessibility if using links around cards */
+.card-link{
+  position:absolute;
+  inset:0;
+  border-radius: var(--radius);
+  text-indent:-9999px;
+  background:transparent;
+  border:0;
+}

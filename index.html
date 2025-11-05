@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Book Finder — Căutare cărți</title>
+    <style>
+        :root {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            color-scheme: light;
+        }
+        body {
+            margin: 0;
+            padding: 2rem;
+            background: #f7f8fb;
+            color: #111827;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(16,24,40,0.06);
+        }
+        header h1 {
+            margin: 0 0 0.25rem 0;
+            font-size: 1.5rem;
+        }
+        header p {
+            margin: 0 0 1rem 0;
+            color: #374151;
+            font-size: 0.95rem;
+        }
+        form {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+        input[type="search"] {
+            flex: 1;
+            padding: 0.6rem 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        button[type="submit"] {
+            padding: 0.6rem 0.9rem;
+            border: none;
+            background: #2563eb;
+            color: white;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button[type="submit"]:hover { background: #1e40af; }
+        #results {
+            min-height: 180px;
+            border: 1px dashed #e5e7eb;
+            padding: 1rem;
+            border-radius: 6px;
+            background: #fcfdff;
+        }
+        .result-item {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .result-item:last-child { border-bottom: none; }
+        .muted { color: #6b7280; font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Book Finder</h1>
+            <p>Introduceți un cuvânt cheie (titlu, autor sau subiect) pentru a găsi cărți relevante.</p>
+        </header>
+
+        <main>
+            <form id="search-form" role="search" aria-label="Căutare cărți">
+                <label for="search-input" class="visually-hidden">Cuvânt cheie</label>
+                <input
+                    type="search"
+                    id="search-input"
+                    name="query"
+                    placeholder="Titlu, autor sau subiect"
+                    aria-label="Cuvânt cheie pentru căutare"
+                    autocomplete="off"
+                />
+                <button type="submit" id="search-button">Caută</button>
+            </form>
+
+            <section id="results" aria-live="polite" aria-label="Rezultatele căutării">
+                <p class="muted">Introduceți un cuvânt cheie și apăsați „Caută” pentru a vedea rezultatele aici.</p>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Structură UI doar — logica de căutare va fi adăugată ulterior.
+        const form = document.getElementById('search-form');
+        const input = document.getElementById('search-input');
+        const results = document.getElementById('results');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const q = input.value.trim();
+            results.innerHTML = '';
+            if (!q) {
+                results.innerHTML = '<p class="muted">Vă rugăm să introduceți un cuvânt cheie.</p>';
+                return;
+            }
+
+            // Placeholder: afișează mesaj structural. În viitor înlocuiți cu apel API și randare rezultate.
+            const info = document.createElement('p');
+            info.textContent = `Se caută: "${q}" — aici vor apărea cărțile găsite.`;
+            info.className = 'muted';
+            results.appendChild(info);
+
+            // Exemplu structural de rezultat (hardcodate) — eliminați când adăugați date reale.
+            const sample = document.createElement('div');
+            sample.className = 'result-item';
+            sample.innerHTML = '<strong>Exemplu Carte</strong><br><span class="muted">Autor — Subiect</span>';
+            results.appendChild(sample);
+        });
+    </script>
+</body>
+</html>
